@@ -693,6 +693,10 @@ function saveBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.
 function loadZip(){return window.JSZip?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 async function fetchAll(list){const out=[];for(let i=0;i<list.length;i++){dlMsg(`사진 준비 중… ${i+1} / ${list.length}`);const r=await fetch(purl(list[i]));if(!r.ok)throw new Error('사진을 불러오지 못했어요');out.push(new File([await r.blob()],fname(list[i]),{type:'image/jpeg'}))}return out}
 async function download(list,zipName){if(!list.length)return;$('#pshareRow').hidden=true;
+ if(/KAKAOTALK/i.test(navigator.userAgent)){
+  if(list.length===1){location.href=purl(list[0])+'?download='+encodeURIComponent(fname(list[0]));dlMsg('카카오톡으로 받는 중이에요.');return}
+  dlMsg('카카오톡 안에서는 여러 장을 한 번에 받을 수 없어요. 아래 버튼으로 Chrome에서 열어 주세요.');
+  $('#pshare').textContent='Chrome으로 열기';pendingShare='kakao';$('#pshareRow').hidden=false;return}
  try{const files=await fetchAll(list);
   if(mobile&&navigator.canShare&&navigator.canShare({files})){pendingShare=files;dlMsg(`${files.length}장 준비됐어요. 아래 버튼을 누르고 '이미지 저장'을 고르세요.`);$('#pshare').textContent=files.length>1?`사진 앱에 ${files.length}장 저장하기`:'사진 앱에 저장하기';$('#pshareRow').hidden=false;$('#pshareRow').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(files.length===1){saveBlob(files[0],files[0].name);dlMsg('다운로드했어요.');return}
@@ -700,7 +704,7 @@ async function download(list,zipName){if(!list.length)return;$('#pshareRow').hid
   const z=new JSZip();files.forEach(f=>z.file(f.name,f));dlMsg('압축하는 중…');
   saveBlob(await z.generateAsync({type:'blob'}),zipName);dlMsg(`${files.length}장을 압축 파일로 받았어요.`)}
  catch(e){dlMsg('받기 실패: '+(e.message||e))}}
-$('#pshare').addEventListener('click',async()=>{if(!pendingShare)return;try{await navigator.share({files:pendingShare});dlMsg('저장했어요.')}catch(e){if(e.name!=='AbortError')dlMsg('저장 실패: '+e.message)}$('#pshareRow').hidden=true;pendingShare=null});
+$('#pshare').addEventListener('click',async()=>{if(!pendingShare)return;if(pendingShare==='kakao'){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}try{await navigator.share({files:pendingShare});dlMsg('저장했어요.')}catch(e){if(e.name!=='AbortError')dlMsg('저장 실패: '+e.message)}$('#pshareRow').hidden=true;pendingShare=null});
 $('#dlAll').addEventListener('click',()=>download(S.photos.slice().sort((a,b)=>a.day-b.day||a.ts-b.ts),'삿포로_전체사진.zip'));
 $('#pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-dlday]');if(!b)return;const d=+b.dataset.dlday;download(S.photos.filter(p=>p.day===d).sort((a,b)=>a.ts-b.ts),`삿포로_Day${d}.zip`)});
 $('#ddl').addEventListener('click',()=>{if(!open)return;const p=open;$('#dlg').close();download([p],'')});
