@@ -211,6 +211,12 @@ section.view{padding-top:18px}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
 .slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.5));text-align:left}
 .snav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px;font-size:14px;color:var(--mute)}
+.dlrow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.dlb{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:14px;font-family:Pretendard,sans-serif;color:var(--ink)}
+.dlb.main{background:light-dark(#2c4a6b,#5d84ad);border-color:transparent;color:#fff}
+.dayt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dayt .dlb{min-height:34px;font-size:13px;padding:0 12px}
+#pdlmsg{font-size:13px;color:var(--mute);text-align:center;margin-top:8px;font-family:Pretendard,sans-serif}
 .snav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:18px}
 .dayt{font-size:16px;font-weight:700;margin:26px 0 10px}
 .dayt small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
@@ -243,6 +249,9 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
   <div id="pslideWrap" hidden>
    <div class="slide" id="pslide"></div>
    <div class="snav"><button id="sprev" aria-label="이전 사진">‹</button><span id="spos"></span><button id="snext" aria-label="다음 사진">›</button></div>
+      <div class="dlrow"><button class="dlb main" id="dlAll">전체 사진 받기</button></div>
+   <div id="pdlmsg" aria-live="polite"></div>
+   <div class="dlrow" id="pshareRow" hidden><button class="dlb main" id="pshare">사진 앱에 저장하기</button></div>
   </div>
   <div id="pgrid"></div>
 
@@ -257,7 +266,7 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
   </div>
  </div>
 </section>
-<dialog id="dlg"><img id="dimg" alt=""><div class="dbar"><span id="dcap"></span><span><a id="dopen" href="#" target="_blank" rel="noopener">원본 열기</a> · <button class="btn ghost" id="ddel" style="min-height:36px">삭제</button> <button class="btn" id="dclose" style="min-height:36px">닫기</button></span></div></dialog>
+<dialog id="dlg"><img id="dimg" alt=""><div class="dbar"><span id="dcap"></span><span><button class="btn" id="ddl" style="min-height:36px">다운로드</button> <button class="btn ghost" id="ddel" style="min-height:36px">삭제</button> <button class="btn" id="dclose" style="min-height:36px">닫기</button></span></div></dialog>
 
 <style>
 .sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -657,7 +666,7 @@ function renderPhotos(){const ph=S.photos.slice().sort((a,b)=>a.day-b.day||a.ts-
  $('#pslideWrap').hidden=!ph.length;
  $('#pslide').innerHTML=ph.map((p,i)=>`<figure><img loading="lazy" src="${purl(p)}" alt=""><figcaption>Day ${p.day} · ${esc(p.by)}</figcaption></figure>`).join('');
  updPos();
- $('#pgrid').innerHTML=ph.length?[0,1,2,3,4].map(d=>{const l=ph.filter(p=>p.day===d);return l.length?`<div class="dayt">Day ${d}<small>${DAYS[d].d} · ${DAYS[d].t}</small></div><div class="grid">${l.map(p=>`<button data-ph="${esc(p.id)}" aria-label="${esc(p.by)}의 사진"><img loading="lazy" src="${purl(p)}" alt=""></button>`).join('')}</div>`:''}).join(''):'<p class="pempty">아직 올라온 사진이 없어요.<br>여행지에서 첫 사진을 남겨 주세요.</p>'}
+ $('#pgrid').innerHTML=ph.length?[0,1,2,3,4].map(d=>{const l=ph.filter(p=>p.day===d);return l.length?`<div class="dayt"><span>Day ${d}<small>${DAYS[d].d} · ${DAYS[d].t}</small></span><button class="dlb" data-dlday="${d}">이 날 ${l.length}장 받기</button></div><div class="grid">${l.map(p=>`<button data-ph="${esc(p.id)}" aria-label="${esc(p.by)}의 사진"><img loading="lazy" src="${purl(p)}" alt=""></button>`).join('')}</div>`:''}).join(''):'<p class="pempty">아직 올라온 사진이 없어요.<br>여행지에서 첫 사진을 남겨 주세요.</p>'}
 function sIdx(){const el=$('#pslide');return el.clientWidth?Math.round(el.scrollLeft/(el.clientWidth+10)):0}
 function updPos(){const n=S.photos.length;$('#spos').textContent=n?(sIdx()+1)+' / '+n:''}
 function sGo(d){const el=$('#pslide');const i=Math.max(0,Math.min(S.photos.length-1,sIdx()+d));el.scrollTo({left:i*(el.clientWidth+10),behavior:'smooth'})}
@@ -676,9 +685,28 @@ $('#pfile').addEventListener('change',async e=>{const files=[...e.target.files];
   catch(err){$('#pmsg').textContent='실패: '+(err.message||err);}
   done++;$('#pprog i').style.width=(done/files.length*100)+'%'}
  $('#pmsg').textContent=`${done}장 올렸어요.`;setTimeout(()=>{$('#pprog').hidden=true;$('#pprog i').style.width='0'},1200)});
-let open=null;
+const fname=p=>`삿포로_Day${p.day}_${String(p.by||'').replace(/[^\w가-힣]/g,'')}_${p.id}.jpg`;
+const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let pendingShare=null;
+function dlMsg(t){$('#pdlmsg').textContent=t}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function loadZip(){return window.JSZip?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function fetchAll(list){const out=[];for(let i=0;i<list.length;i++){dlMsg(`사진 준비 중… ${i+1} / ${list.length}`);const r=await fetch(purl(list[i]));if(!r.ok)throw new Error('사진을 불러오지 못했어요');out.push(new File([await r.blob()],fname(list[i]),{type:'image/jpeg'}))}return out}
+async function download(list,zipName){if(!list.length)return;$('#pshareRow').hidden=true;
+ try{const files=await fetchAll(list);
+  if(mobile&&navigator.canShare&&navigator.canShare({files})){pendingShare=files;dlMsg(`${files.length}장 준비됐어요. 아래 버튼을 누르고 '이미지 저장'을 고르세요.`);$('#pshare').textContent=files.length>1?`사진 앱에 ${files.length}장 저장하기`:'사진 앱에 저장하기';$('#pshareRow').hidden=false;$('#pshareRow').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(files.length===1){saveBlob(files[0],files[0].name);dlMsg('다운로드했어요.');return}
+  try{await loadZip()}catch(e){for(const f of files){saveBlob(f,f.name);await new Promise(r=>setTimeout(r,400))}dlMsg(`${files.length}장을 받았어요.`);return}
+  const z=new JSZip();files.forEach(f=>z.file(f.name,f));dlMsg('압축하는 중…');
+  saveBlob(await z.generateAsync({type:'blob'}),zipName);dlMsg(`${files.length}장을 압축 파일로 받았어요.`)}
+ catch(e){dlMsg('받기 실패: '+(e.message||e))}}
+$('#pshare').addEventListener('click',async()=>{if(!pendingShare)return;try{await navigator.share({files:pendingShare});dlMsg('저장했어요.')}catch(e){if(e.name!=='AbortError')dlMsg('저장 실패: '+e.message)}$('#pshareRow').hidden=true;pendingShare=null});
+$('#dlAll').addEventListener('click',()=>download(S.photos.slice().sort((a,b)=>a.day-b.day||a.ts-b.ts),'삿포로_전체사진.zip'));
+$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-dlday]');if(!b)return;const d=+b.dataset.dlday;download(S.photos.filter(p=>p.day===d).sort((a,b)=>a.ts-b.ts),`삿포로_Day${d}.zip`)});
+$('#ddl').addEventListener('click',()=>{if(!open)return;const p=open;$('#dlg').close();download([p],'')});
+ let open=null;
 $('#pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;open=S.photos.find(p=>p.id===b.dataset.ph);if(!open)return;
- const u=purl(open);$('#dimg').src=u;$('#dopen').href=u;$('#dcap').textContent=open.by+' · Day '+open.day;$('#ddel').textContent='삭제';$('#ddel').dataset.sure='';$('#dlg').showModal()});
+ const u=purl(open);$('#dimg').src=u;$('#dcap').textContent=open.by+' · Day '+open.day;$('#ddel').textContent='삭제';$('#ddel').dataset.sure='';$('#dlg').showModal()});
 $('#dclose').addEventListener('click',()=>$('#dlg').close());
 $('#ddel').addEventListener('click',async()=>{const b=$('#ddel');if(!open)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 삭제';return}
  const p=open;S.photos=S.photos.filter(x=>x.id!==p.id);renderPhotos();$('#dlg').close();
