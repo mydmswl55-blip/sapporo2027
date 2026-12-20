@@ -131,7 +131,10 @@ section.view{padding-top:18px}
 </style>
 <main>
 <section class="view wrap" id="v-plan">
- <div class="vh"><h2>일정표</h2><span class="note">샘플 일정 · 자유롭게 바꿔 쓰세요</span></div>
+ <div class="vh"><h2>일정표</h2></div>
+<style>.mapbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.mapbar a,.mapbar button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none}.mapbar button{border:0;background:var(--night);color:#fff}.mapbar a{border:1px solid var(--line);color:var(--ink);background:var(--card)}#mapBox{margin:0 0 16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}#mapBox iframe{display:block;width:100%;height:min(70vh,560px);border:0}</style>
+ <div class="mapbar"><button id="mapT" aria-expanded="false">🗺 지도로 보기</button><a href="https://www.google.com/maps/d/viewer?mid=1mZPOKgP_TBzob--YeAlDOX9Knw1GeYE" target="_blank" rel="noopener">구글 지도에서 크게 보기</a></div>
+ <div id="mapBox" hidden><iframe data-src="https://www.google.com/maps/d/embed?mid=1mZPOKgP_TBzob--YeAlDOX9Knw1GeYE" title="삿포로 겨울 여행 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
  <div class="days" id="days" role="group" aria-label="날짜 선택"></div>
  <p class="daytitle" id="daytitle"></p>
  <div class="wx" id="wx" aria-label="예상 날씨"></div>
@@ -590,6 +593,7 @@ function renderPlan(){const d=DAYS[cur];$('#daytitle').textContent=d.t;$('#wx').
 </li>`}).join('')}
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;renderDays();renderPlan()});
 renderDays();renderPlan();
+$('#mapT').addEventListener('click',()=>{const b=$('#mapBox'),t=$('#mapT');const open=b.hidden;b.hidden=!open;t.setAttribute('aria-expanded',String(open));t.textContent=open?'🗺 지도 접기':'🗺 지도로 보기';const f=b.querySelector('iframe');if(open&&!f.src)f.src=f.dataset.src});
 
 /* ---------- food ---------- */
 const FCAT=[['맥주','🍺',/맥주집/],['라멘','🍜',/라멘/],['고기·꼬치','🍖',/징기스칸|양고기|꼬치/],['게·해산물','🦀',/스시|초밥|카이센|덮밥|해산물|게 |킹크랩|대게|어묵/],['수프카레','🍛',/카레/],['디저트·카페','🍰',/치즈케이크|슈크림|소프트|초콜릿|파르페|버터샌드|떡|디저트|카페|바움|커피/],['기타','🍽️',/./]];
