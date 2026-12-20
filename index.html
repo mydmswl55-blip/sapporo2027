@@ -249,7 +249,7 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
   <div id="pslideWrap" hidden>
    <div class="slide" id="pslide"></div>
    <div class="snav"><button id="sprev" aria-label="이전 사진">‹</button><span id="spos"></span><button id="snext" aria-label="다음 사진">›</button></div>
-      <div class="dlrow"><button class="dlb main" id="dlAll">전체 사진 받기</button></div>
+   <div class="dlrow"><button class="dlb main" id="dlAll">전체 사진 받기</button></div>
    <div id="pdlmsg" aria-live="polite"></div>
    <div class="dlrow" id="pshareRow" hidden><button class="dlb main" id="pshare">사진 앱에 저장하기</button></div>
   </div>
@@ -259,7 +259,7 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
    <div class="lock"></div>
    <h3>사진 남기기</h3>
    <div class="who"><select id="pwho" aria-label="올리는 사람"></select>
-    <select id="pday" aria-label="날짜"><option value="0">Day 0 · 2/24</option><option value="1">Day 1 · 2/25</option><option value="2">Day 2 · 2/26</option><option value="3">Day 3 · 2/27</option><option value="4">Day 4 · 2/28</option></select></div>
+    <select id="pday" aria-label="날짜"><option value="0">Day 1 · 2/24</option><option value="1">Day 2 · 2/25</option><option value="2">Day 3 · 2/26</option><option value="3">Day 4 · 2/27</option><option value="4">Day 5 · 2/28</option></select></div>
    <label class="btn">사진 올리기<input type="file" id="pfile" accept="image/*" multiple></label>
    <p class="note" id="pmsg" style="margin:10px 0 0">올린 사진은 함께 가는 모두에게 보여요.</p>
    <div class="prog" id="pprog" hidden><i></i></div>
@@ -308,9 +308,16 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
 .ck input:checked~span b{color:var(--mute);text-decoration:line-through}
 .prg{font-size:13px;color:var(--mute);margin-top:4px}
 .names{display:grid;gap:8px}
-.nm{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
-.nm .j{font-size:20px;font-weight:800;line-height:1.2}
-.nm .j small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.names{gap:0!important}
+.nm{padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+.nm:first-child{border-top:0;padding-top:0}.nm:last-child{padding-bottom:0}
+.nm .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.nm .j{font-size:22px;font-weight:800;line-height:1.2}
+.nm .kr{font-size:16px;font-weight:700}
+.nm .mean{display:block;font-size:14px;color:var(--red);font-weight:600;margin-top:4px}
+.nm p{margin:8px 0 0;line-height:1.7}
+.nm .tg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;margin-top:10px;font-size:14px;background:var(--bg);border-radius:10px;padding:10px 12px}
+.nm .tg b{white-space:nowrap}
 .addr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0;text-align:center;font-size:13px}
 .addr span{background:var(--bg);border-radius:8px;padding:8px 2px}
 .addr b{display:block;font-size:18px}
@@ -334,6 +341,12 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
  <div class="card med"><p>💊 <b>평소 드시는 약은 꼭 챙기세요!</b> 일정보다 3일치 넉넉히, 짐 분실에 대비해 기내 가방에 넣어 두세요.</p></div>
 
  <div class="tsec">
+  <h3>📌 일정 체크리스트</h3>
+  <p class="note">정하거나 예약을 마치면 체크하세요. 가족 모두에게 똑같이 보여요.</p>
+  <div class="card"><div class="lock"></div><ul class="ck" id="ckTodo"></ul><p class="prg" id="todoCnt" style="margin-top:12px"></p></div>
+ </div>
+
+ <div class="tsec">
   <h3>🧳 준비물 체크리스트</h3>
   <p class="note">각자 챙긴 항목에 체크하세요. 내 체크는 나한테만 보여요.</p>
   <div class="card"><ul class="ck" id="ckGear"></ul><p class="prg" id="ckCnt" style="margin-top:12px"></p></div>
@@ -342,7 +355,6 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
  <div class="tsec">
   <h3>📝 가족 메모</h3>
   <p class="note">"공항에서 10시 만나요", "엄마 약 내 가방에 있음" 같은 메모를 남겨요.</p>
-  <div class="lock"></div>
   <form class="card memo" id="memoF">
    <div style="display:flex;gap:8px"><select id="memoW" aria-label="쓰는 사람" style="max-width:160px"></select></div>
    <textarea id="memoT" placeholder="메모를 남겨 주세요" aria-label="메모 내용" required></textarea>
@@ -352,18 +364,9 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
  </div>
 
  <div class="tsec">
-  <h3>🗾 알면 재밌는 지명</h3>
-  <p class="note">홋카이도 지명은 원주민 아이누의 말에서 온 것이 많아요.</p>
+  <h3>📖 알고 가면 더 재밌는 동네 이야기</h3>
+  <p class="note">이름에 담긴 뜻과 동네 이야기, 그곳에서 먹을 것과 가볼 곳이에요.</p>
   <div class="card names" id="names"></div>
- </div>
-
- <div class="tsec">
-  <h3>🧭 삿포로 주소 읽는 법</h3>
-  <div class="card">
-   <p style="margin:0">삿포로 시내는 바둑판처럼 나뉘어 있어서 주소만 보면 위치를 알 수 있어요. <b>오도리 공원</b>이 남북의 기준, <b>소세이강</b>이 동서의 기준이에요.</p>
-   <div class="addr"><span><b>北</b>북쪽</span><span><b>3条</b>오도리에서 3블록</span><span><b>西</b>서쪽</span><span><b>6丁目</b>6블록</span></div>
-   <p class="note" style="margin:0">예) 아카렌가 청사 = 北3条西6丁目 → 오도리 공원에서 북쪽으로 3블록, 서쪽으로 6블록. TV타워에서 보면 쉽게 찾아요.</p>
-  </div>
  </div>
 
  <div class="tsec">
@@ -439,99 +442,110 @@ const gdir=(lat,lng,from)=>'https://www.google.com/maps/dir/?api=1'+(from?'&orig
 const gq=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 
 const P={
- cts:['신치토세 공항',42.7752,141.6923,'move'],spk:['JR 삿포로역',43.0687,141.3508,'move'],
- hotel:['숙소 (스스키노 근처)',43.0556,141.3530,'stay'],hokudai:['홋카이도대학 (클라크 흉상)',43.0717,141.3448,'sight'],t38:['JR타워 전망실 T38',43.0682,141.3510,'sight'],kani:['가니혼케 삿포로역전 본점',43.0664,141.3527,'food'],odori:['오도리 공원 · TV타워',43.0611,141.3564,'sight'],
- clock:['삿포로 시계탑',43.0625,141.3536,'sight'],daruma:['다루마 본점 (징기스칸)',43.0547,141.3520,'food'],
- ramen:['원조 라멘요코초',43.0553,141.3534,'food'],otaru:['JR 오타루역',43.1979,140.9937,'move'],
- canal:['오타루 운하',43.1990,141.0006,'sight'],sushi:['오타루 스시야도리',43.1955,140.9990,'food'],
- sakai:['사카이마치 거리 · 오르골당',43.1900,141.0080,'sight'],moiwa:['모이와야마 로프웨이',43.0446,141.3213,'sight'],
- curry:['수프카레 가라쿠',43.0573,141.3558,'food'],nijo:['니조 시장',43.0585,141.3575,'food'],
- brick:['홋카이도청 구 본청사 (아카렌가)',43.0637,141.3478,'sight'],jingu:['홋카이도 신궁',43.0543,141.3075,'sight'],
- koibito:['시로이코이비토 파크',43.0893,141.2717,'sight'],beer:['삿포로 맥주박물관 · 비어가든',43.0716,141.3690,'sight'],
- stellar:['스텔라플레이스 · 다이마루',43.0680,141.3495,'food']
+ cts:['신치토세 공항',42.7791,141.6866,'move'],hotel:['삿포로 호텔 by GRANBELL',43.0698,141.3575,'stay'],
+ kiri:['霧の下 札幌アピア店',43.0671,141.3495,'food'],nakajima:['나카지마 공원',43.0445,141.3544,'sight'],
+ hyosetsu:['효우세츠노몬 (빙설의문)',43.0549,141.3560,'food'],ebisoba:['에비소바 이치겐 신치토세공항점',42.7877,141.6803,'food'],
+ neighbour:['NEIGHBOUR Roast&Brew',43.0660,141.3553,'food'],aoao:['아오아오 삿포로',43.0576,141.3532,'sight'],
+ toricho:['야키토리 토리초',43.0652,141.3512,'food'],spk:['JR 삿포로역',43.0687,141.3508,'move'],
+ minami:['미나미오타루 역',43.1867,141.0078,'move'],orgel:['오타루 오르골당 본관',43.1906,141.0078,'sight'],
+ sakai:['사카이마치도리 상점가',43.1915,141.0068,'sight'],kamaei:['가마에이 공장직매점',43.1958,141.0049,'food'],
+ canal:['오타루 운하',43.1990,141.0021,'sight'],otbeer:['오타루맥주 오타루창고 No.1',43.1991,141.0025,'food'],
+ otaru:['오타루역 매표소',43.1976,140.9938,'move'],kitagurume:['키타노구루메테이 (장외시장)',43.0707,141.3200,'food'],
+ jingu:['홋카이도 신궁',43.0543,141.3078,'sight'],susukino:['스스키노',43.0555,141.3533,'sight'],
+ moiwa:['모이와야마 정상 전망대',43.0222,141.3225,'sight'],sato:['파르페 커피 술 사토',43.0592,141.3554,'food'],
+ tv:['삿포로 TV 타워',43.0611,141.3564,'sight'],shabazo:['수프카레 샤바조',43.0622,141.3512,'food'],
+ brick:['홋카이도청 구 본청사 (아카렌가)',43.0643,141.3469,'sight'],kinotoya:['키노토야 오도리공원점',43.0614,141.3523,'food'],
+ bus7:['삿포로역 앞 도난버스 7번 승강장',43.0672,141.3510,'move'],takimoto:['다이이치 다키모토칸',42.4947,141.1445,'stay']
 };
 
 const DAYS=[
-{d:'2/24',w:'수',t:'2/24 출발 팀 · 먼저 도착해서 삿포로역 주변',wx:'첫날은 이동이 길어 몸이 금방 식어요. 공항에서 바로 두꺼운 외투로 갈아입고, 장갑은 손 닿는 곳에 두세요.',
+{d:'2/24',w:'수',t:'2/24 출발 팀 도착 · 삿포로 첫날',wx:'첫날은 이동이 길어 몸이 금방 식어요. 공항에서 바로 두꺼운 외투로 갈아입고, 장갑은 손 닿는 곳에 두세요.',
 items:[
  {tm:'12:20',p:'cts',k:'move',h:'신치토세 공항 도착 (2/24 출발 팀)',x:'에어프레미아 YP751 도착. 입국 심사 후 지하 1층 JR 역에서 쾌속 에어포트를 타면 삿포로역까지 약 40분이에요.'},
- {tm:'14:00',p:'hotel',k:'stay',h:'숙소 체크인',x:'짐 풀고 가볍게 출발. 다음 날 도착하는 팀을 위해 숙소 주변 편의점·코인로커 위치를 봐 두면 좋아요.'},
- {tm:'15:00',p:'hokudai',k:'sight',h:'홋카이도대학 캠퍼스',x:'삿포로역 북쪽으로 걸어서 10분 남짓. 눈 덮인 캠퍼스를 산책하고 클라크 박사 흉상을 만나요.',
-  st:'1876년 문을 연 삿포로 농학교가 이 대학의 뿌리예요. 초대 교감으로 초빙된 미국인 윌리엄 클라크는 1년도 채 머물지 않았지만, 떠나며 학생들에게 남긴 "Boys, be ambitious(소년이여, 야망을 가져라)"라는 말로 지금까지 기억돼요. 캠퍼스에는 메이지 시대 목조 건물인 후루카와 기념강당 같은 옛 건물이 남아 있어요.',
-  f:['1876년 삿포로 농학교','캠퍼스 산책 무료','겨울엔 일부 길 통제될 수 있음'],
-  eat:[['홋카이도대학 중앙식당','학생식당, 저렴한 점심'],['엘름의 숲 카페','캠퍼스 안내소 겸 카페']]},
- {tm:'17:00',p:'t38',k:'sight',h:'JR타워 전망실 T38',x:'삿포로역과 붙은 JR타워 38층 전망대. 해 질 녘부터 불 켜지는 시내까지 한 번에 봐요.',
-  f:['지상 약 160m','입장 유료','역과 바로 연결']},
- {tm:'19:00',p:'kani',k:'food',h:'저녁 · 홋카이도 게 요리',x:'털게·대게 코스로 첫날 밤을 든든하게. 역 앞이라 숙소 가는 길도 편해요.',
-  eat:[['가니혼케 삿포로역전 본점','게 코스 요리, 예약 권장'],['스텔라플레이스 6층 식당가','라멘·스시 등 고르기 쉬움']]}
+ {tm:'14:00',p:'hotel',k:'stay',h:'숙소 체크인 · 삿포로 호텔 by GRANBELL',x:'삿포로역에서 걸어서 5~10분. 짐 풀고 가볍게 출발해요.'},
+ {tm:'15:00',p:'kiri',k:'food',h:'霧の下 (기리노시타) · 아피아점',x:'삿포로역 지하상가 아피아(APIA) 안에 있어요. 눈 맞지 않고 지하로 갈 수 있어요.',
+  eat:[['霧の下 札幌アピア店','삿포로역 지하상가 아피아']]},
+ {tm:'16:30',p:'nakajima',k:'sight',h:'나카지마 공원',x:'지하철 난보쿠선 나카지마코엔역 바로 앞. 눈 덮인 연못과 하얀 서양식 건물 호헤이칸이 예뻐요.',
+  st:'공원 안의 호헤이칸(豊平館)은 1880년 홋카이도 개척사가 지은 서양식 호텔이에요. 이듬해 메이지 천황이 묵어 가기도 했고, 원래 오도리 근처에 있던 것을 1958년 이 공원으로 옮겼어요. 국가 중요문화재로 지정돼 있어요.',
+  f:['호헤이칸 1880년','지하철 나카지마코엔역']},
+ {tm:'18:30',p:'hyosetsu',k:'food',h:'저녁 · 효우세츠노몬 (빙설의문)',x:'스스키노의 게 요리 전문점. 킹크랩·대게 코스로 첫날 밤을 든든하게. 예약 권장이에요.',
+  eat:[['효우세츠노몬 (빙설의문)','킹크랩·대게 코스 요리']]}
 ]},
-{d:'2/25',w:'목',t:'2/25 출발 팀 도착 · 모두 모여 삿포로 시내',wx:'2월 말 삿포로는 낮에도 0℃ 안팎, 밤엔 영하 5~7℃까지 내려가요. 눈길이 얼어 있으니 바닥이 미끄럽지 않은 신발이 필수예요.',
+{d:'2/25',w:'목',t:'2/25 출발 팀 도착 · 오타루 저녁',wx:'오타루는 바닷바람이 세서 체감 온도가 더 낮아요. 해가 지면 운하 산책길이 얼어 있는 곳이 많으니 천천히 걸어요.',
 items:[
- {tm:'12:20',p:'cts',k:'move',h:'신치토세 공항 도착 (2/25 출발 팀)',x:'에어프레미아 YP751 도착. 입국 심사 후 지하 1층 JR 역으로. 2/24 출발 팀은 오전 자유 일정 후 오후에 숙소나 오도리 공원에서 합류해요.',mv:['JR 쾌속 에어포트 → 삿포로역','약 40분','spk']},
- {tm:'14:00',p:'hotel',k:'stay',h:'숙소 체크인',x:'짐 풀고 가볍게 출발. 스스키노·오도리 근처면 동선이 가장 편해요.',mv:['도보 또는 지하철 난보쿠선 스스키노→오도리','약 5분','odori']},
- {tm:'15:00',p:'odori',k:'sight',h:'오도리 공원 · TV타워',x:'눈 덮인 공원을 따라 걷는 산책. TV타워 전망대에서 바둑판 같은 삿포로 시가지를 한눈에.',
-  st:'오도리 공원은 1871년 개척 시가지를 남쪽 주거지와 북쪽 관청가로 나누는 방화선으로 만들어진 길이 약 1.5km의 녹지예요. 매년 2월 초 눈축제의 메인 회장이기도 해요(여행 기간에는 이미 끝나 있어요).',
-  f:['TV타워 전망대 유료','동서 약 1.5km'],
-  eat:[['삿포로 시계탑 옆 카페들','따뜻한 커피로 몸 녹이기']],mv:['도보 북쪽으로','약 5분','clock']},
- {tm:'16:00',p:'clock',k:'sight',h:'삿포로 시계탑',x:'삿포로를 상징하는 하얀 목조 건물. 2층 홀에 들어가 볼 수 있어요.',
-  st:'1878년 삿포로 농학교(지금의 홋카이도대학)의 연무장, 즉 체육관 겸 강당으로 지어졌어요. 1881년 미국에서 들여온 시계를 달았고, 지금도 추의 힘으로 움직이며 정시마다 종을 울려요. "Boys, be ambitious"로 유명한 클라크 박사가 세운 학교의 흔적이 남은 곳이라 국가 중요문화재로 지정돼 있어요.',
-  f:['국가 중요문화재','입장 유료','관람 20~30분'],
-  eat:[['롯카테이 삿포로 본점','버터샌드 본점, 2층 카페 디저트'],['키타카로 삿포로 본관','슈크림·바움쿠헨']],mv:['지하철 난보쿠선 오도리→스스키노','약 10분','daruma']},
- {tm:'18:00',p:'daruma',k:'food',h:'저녁 · 징기스칸',x:'삿포로 첫 끼는 양고기 화로구이. 줄이 길어 오픈 직후나 늦은 시간이 덜 붐벼요.',
-  eat:[['다루마 본점','1954년 창업, 생양고기 징기스칸'],['다루마 6·4점','본점 대기가 길 때 근처 분점']],mv:['도보','약 3분','ramen']},
- {tm:'20:30',p:'ramen',k:'food',h:'라멘요코초 · 시메 파르페',x:'좁은 골목에 라멘집이 모인 곳. 삿포로식 진한 미소라멘으로 마무리.',
-  st:'삿포로에는 술자리 끝에 라멘이나 파르페로 마무리하는 "시메" 문화가 있어요. 최근에는 밤늦게 여는 파르페 전문점이 스스키노의 명물이 됐어요.',
-  eat:[['원조 라멘요코초','미소·버터콘 라멘'],['파르페테리아 펄','밤에만 여는 시메 파르페']],mv:['도보로 숙소','약 5분','hotel']}
-]},
-{d:'2/26',w:'금',t:'오타루 당일치기 · 모이와야마 야경',wx:'오타루는 바닷바람이 세서 체감 온도가 더 낮아요. 장갑·귀마개를 챙기세요. 운하 산책길은 얼어 있는 곳이 많아요.',
-items:[
- {tm:'09:30',p:'spk',k:'move',h:'삿포로역 출발',x:'JR 하코다테 본선 쾌속 에어포트(오타루행) 이용. 진행 방향 오른쪽 창가에 앉으면 바다가 보여요.',mv:['JR 쾌속 → 오타루역','약 35~45분','otaru']},
- {tm:'10:30',p:'canal',k:'sight',h:'오타루 운하',x:'역에서 바다 쪽으로 쭉 내려가면 돌창고가 늘어선 운하가 나와요. 눈 쌓인 창고와 가스등이 그림 같아요.',
+ {tm:'09:00',p:'neighbour',k:'food',h:'NEIGHBOUR Roast&Brew (2/24 팀)',x:'호텔 근처 로스터리 카페에서 아침 커피.',
+  eat:[['NEIGHBOUR Roast&Brew','로스터리 카페, 아침 커피']]},
+ {tm:'10:00',p:'aoao',k:'sight',h:'아오아오 삿포로 (2/24 팀)',x:'다누키코지 4초메 건물 안에 있는 도심형 수족관. 눈 오는 날 실내 일정으로 좋아요.',
+  st:'2023년 여름 문을 연 새 수족관이에요. 큰 수조 대신 펭귄, 해파리, 홋카이도 물고기 등을 가까이서 보는 구성이라 1~2시간이면 충분해요.',
+  f:['실내 · 날씨 상관없음','입장 유료']},
+ {tm:'12:00',p:'toricho',k:'food',h:'점심 · 야키토리 토리초 (2/24 팀)',x:'삿포로역과 오도리 사이의 꼬치구이집.',
+  eat:[['야키토리 토리초','숯불 꼬치구이']]},
+ {tm:'12:20',p:'cts',k:'move',h:'신치토세 공항 도착 (2/25 출발 팀)',x:'에어프레미아 YP751 도착. 입국 심사 후 공항 안에서 바로 점심.'},
+ {tm:'13:00',p:'ebisoba',k:'food',h:'점심 · 에비소바 이치겐 (2/25 팀)',x:'국내선 터미널 3층 홋카이도 라멘도조 안. 진한 새우 국물 라멘으로 유명해요. 먹고 나서 JR 쾌속 에어포트로 삿포로까지 약 40분, 시내 도착은 3시쯤 예상이에요.',
+  eat:[['에비소바 이치겐 신치토세공항점','새우 국물 라멘']]},
+ {tm:'15:00',p:'hotel',k:'stay',h:'2/25 팀 호텔에 짐 맡기기 · 모두 합류',x:'2/25 팀은 시내에 3시쯤 도착해서 체크인 없이 프런트에 짐만 맡겨요. 호텔에서 2/24 팀과 합류해 바로 오타루로 출발해요. 체크인은 저녁에 돌아와서 해요.'},
+ {tm:'15:30',p:'spk',k:'move',h:'JR 삿포로역 → 미나미오타루역',x:'JR 하코다테 본선 쾌속으로 약 40분. 오타루역 하나 전인 미나미오타루역에서 내려요. 진행 방향 오른쪽 창가에서 바다가 보여요.'},
+ {tm:'16:15',p:'orgel',k:'sight',h:'오타루 오르골당 본관',x:'미나미오타루역에서 걸어서 7분, 메르헨 교차로에 있어요. 증기 시계도 바로 앞이에요.',
+  st:'오타루는 청어잡이와 홋카이도 개척 물자의 관문 항구로 크게 번성해 "북쪽의 월가"로 불렸어요. 오르골당 본관은 1912년 지어진 상사 건물을 그대로 쓰고 있어요.',
+  f:['1912년 건물','가게들 17:30~18:00 마감']},
+ {tm:'16:45',p:'sakai',k:'sight',h:'사카이마치도리 상점가',x:'메이지·다이쇼 시대 석조 건물이 이어진 거리. 유리공예와 디저트 가게 순례. 가게들이 17:30~18:00에 닫기 시작하니 보고 싶은 가게부터 먼저 들르세요.',
+  eat:[['르타오 본점','더블 프로마주 치즈케이크'],['키타카로 오타루 본관','오타루 한정 디저트']]},
+ {tm:'17:30',p:'kamaei',k:'food',h:'가마에이 공장직매점',x:'오타루 대표 어묵집. 어묵을 빵 반죽으로 감싸 튀긴 "빵롤"이 간식으로 인기예요.',
+  eat:[['가마에이 공장직매점','어묵 간식 빵롤']]},
+ {tm:'18:00',p:'canal',k:'sight',h:'오타루 운하',x:'해가 지면 가스등이 켜져서 가장 예쁜 시간이에요. 아사쿠사바시 다리 위가 사진 명소.',
   st:'1923년 완공된 운하로, 바다를 메워 만든 매립식이라 바다 쪽으로 곧게 뻗어 있어요. 배에서 짐을 창고로 옮기는 데 쓰였지만 부두가 현대화되며 쓸모를 잃었고, 전부 메우자는 계획에 맞서 10년 넘게 보존 운동이 벌어졌어요. 결국 1986년 절반 폭만 메우고 산책로로 정비돼 지금의 모습이 됐어요.',
-  f:['1923년 완공','1986년 산책로 정비','역에서 도보 10분'],
-  eat:[['운하 플라자','옛 창고를 쓴 관광 안내소·기념품']],mv:['도보','약 10분','sushi']},
- {tm:'12:00',p:'sushi',k:'food',h:'점심 · 오타루 스시',x:'항구 도시 오타루의 대표 메뉴. 스시야도리(초밥 거리)에 노포가 모여 있어요.',
-  eat:[['마사즈시 본점','오타루를 대표하는 초밥 노포'],['이세즈시','미쉐린 소개 초밥집, 예약 권장']],mv:['도보','약 10분','sakai']},
- {tm:'13:30',p:'sakai',k:'sight',h:'사카이마치 거리 · 오르골당',x:'메이지·다이쇼 시대 석조 건물이 이어진 상점가. 유리공예, 오르골, 디저트 가게 순례.',
-  st:'오타루는 청어잡이와 홋카이도 개척 물자의 관문 항구로 크게 번성해, 은행과 상사가 몰려 "북쪽의 월가"로 불렸어요. 거리 끝 메르헨 교차로의 오르골당 본관은 1912년 지어진 상사 건물을 그대로 쓰고 있어요.',
-  f:['오르골당 본관 1912년 건물','기타이치 유리'],
-  eat:[['르타오 본점','더블 프로마주 치즈케이크'],['키타카로 오타루 본관','오타루 한정 디저트'],['기타이치 홀','석유램프 167개를 밝힌 카페']],mv:['JR 오타루→삿포로 후 시덴(노면전차) 로프웨이이리구치, 무료 셔틀버스','약 1시간 30분','moiwa']},
- {tm:'17:30',p:'moiwa',k:'sight',h:'모이와야마 야경',x:'로프웨이 + 미니 케이블카로 정상까지. 해 질 무렵 올라가면 노을과 야경을 둘 다 볼 수 있어요.',
-  st:'해발 531m 정상에서 삿포로 시가지와 이시카리 평야가 펼쳐져요. 2012년 "일본 신 3대 야경"에 선정됐어요. 정상 전망대엔 "행복의 종"이 있어 커플 사진 명소예요.',
-  f:['일본 신 3대 야경','로프웨이+케이블카 왕복 유료'],
-  eat:[['THE JEWELS','정상 전망 레스토랑, 예약 권장']],mv:['셔틀버스+시덴으로 시내','약 30분','curry']},
- {tm:'20:00',p:'curry',k:'food',h:'저녁 · 수프카레',x:'채소가 듬뿍 든 삿포로 소울푸드. 국물 맵기를 단계별로 고를 수 있어요.',
-  eat:[['GARAKU','인기 1위급, 대기 많음'],['스아게+','튀긴 채소 토핑이 특징']],mv:['도보로 숙소','약 10분','hotel']}
+  f:['1923년 완공','1986년 산책로 정비']},
+ {tm:'18:20',p:'otbeer',k:'food',h:'오타루맥주 오타루창고 No.1 · 맥주 한 잔',x:'운하 바로 옆 옛 창고를 그대로 쓴 맥주집. 저녁은 삿포로에서 먹으니 여기서는 오타루 맥주 한 잔과 가벼운 안주만.',
+  eat:[['오타루맥주 오타루창고 No.1','운하 옆 창고 맥주집']]},
+ {tm:'19:00',p:'otaru',k:'move',h:'오타루역 → JR 삿포로역',x:'오타루역 매표소에서 표 사고 JR 쾌속으로 약 35~45분. 11명이면 인원수 맞춰 미리 표를 사 두세요.'},
+ {tm:'20:00',p:'spk',k:'food',h:'저녁 · 삿포로역 근처 (다 같이 첫 저녁)',x:'다 같이 모이는 첫날 저녁이에요. 삿포로역 근처에서 11명 예약 가능한 곳으로 정해요(팁 탭 일정 체크리스트 1번). 식사 후 호텔로 돌아가 2/25 팀은 맡긴 짐 찾아서 체크인해요.',
+  f:['식당 미정 · 예약 필요','11명']}
 ]},
-{d:'2/27',w:'토',t:'시장 · 역사 산책 · 맥주',wx:'주말이라 시장·시로이코이비토 파크가 붐벼요. 시장은 아침 일찍, 파크 체험 공방은 미리 예약하면 편해요.',
+{d:'2/26',w:'금',t:'시장 · 신궁 · 모이와야마 야경',wx:'저녁에 모이와야마 정상은 시내보다 3~4℃ 더 춥고 바람이 세요. 장갑·귀마개·핫팩을 꼭 챙기세요.',
 items:[
- {tm:'08:00',p:'nijo',k:'food',h:'아침 · 니조 시장 해산물덮밥',x:'게, 성게, 연어알이 올라간 카이센동으로 아침을.',
-  st:'메이지 초기 이시카리 해안의 어부들이 이곳에서 생선을 팔기 시작한 것이 시장의 시작이에요. 100년 넘게 삿포로 시민의 부엌 역할을 해 왔어요.',
-  eat:[['오이소','니조 시장 대표 카이센동집'],['돈부리차야','다양한 토핑 덮밥']],mv:['도보 (오도리 지나 북서쪽)','약 20분','brick']},
- {tm:'10:00',p:'brick',k:'sight',h:'홋카이도청 구 본청사 (아카렌가)',x:'붉은 벽돌의 옛 도청. 2025년 대규모 리모델링을 마치고 다시 문을 열었어요.',
-  st:'1888년 완공된 미국 네오바로크 양식 건물로, 벽돌 약 250만 개가 쓰였어요. 1909년 화재로 내부가 모두 탔지만 벽돌 외벽은 살아남아 복원됐고, 1969년 국가 중요문화재로 지정됐어요. 2019년부터 문을 닫고 대규모 보수를 거쳐 2025년 7월 25일 재개관했어요. 지금은 홋카이도 역사·아이누 문화 전시와 새 레스토랑·카페가 들어서 있어요.',
-  f:['1888년 완공','2025년 7월 재개관','입장 300엔','8:45~21:00'],
-  eat:[['아카렌가 청사 안 카페·레스토랑','리뉴얼 때 새로 생겼어요']],mv:['지하철 도자이선 오도리→마루야마코엔, 도보','약 25분','jingu']},
- {tm:'11:30',p:'jingu',k:'sight',h:'홋카이도 신궁',x:'마루야마 원시림 속 신사. 눈 덮인 참배길이 아름다워요.',
+ {tm:'08:30',p:'kitagurume',k:'food',h:'아침 · 키타노구루메테이 (장외시장)',x:'삿포로 중앙도매시장 바로 옆 장외시장의 해산물 식당. 게·성게·연어알 덮밥으로 아침을. 가게에서 운영하는 미니버스 셔틀로 가요. 셔틀은 미리 예약해야 해요.',
+  st:'장외시장은 삿포로 중앙도매시장 바깥에 60여 개 가게가 모인 곳이에요. 시장에 들어온 해산물을 일반 손님에게 파는 곳이라 아침 일찍 갈수록 좋아요.',
+  f:['미니버스 셔틀 예약 필수','아침 일찍 추천'],
+  eat:[['키타노구루메테이','해산물 덮밥·게 요리']]},
+ {tm:'11:00',p:'jingu',k:'sight',h:'홋카이도 신궁',x:'마루야마 원시림 속 신사. 눈 덮인 참배길이 아름다워요. 지하철 도자이선 마루야마코엔역에서 걸어서 15분.',
   st:'1869년 홋카이도 개척의 수호신으로 세 신을 모시도록 정해지면서 시작됐고, 1871년 지금 자리에 세워졌어요. 경내의 가이타쿠 신사에는 개척에 공을 세운 사람들이 모셔져 있어요.',
   f:['1869년 창건','마루야마 공원 안'],
-  eat:[['롯카테이 진구차야점','구운 떡 "한간사마" + 무료 차']],mv:['지하철 도자이선 마루야마코엔→미야노사와, 도보 7분','약 20분','koibito']},
- {tm:'13:30',p:'koibito',k:'sight',h:'시로이코이비토 파크',x:'홋카이도 대표 과자 공장 견학. 영국풍 건물과 시계탑 인형극이 귀여워요.',
-  st:'이시야 제과가 1976년 내놓은 화이트초콜릿 쿠키 "시로이코이비토"의 공장이에요. 이름은 창업자가 스키를 타고 내려오다 "하얀 연인들이 내려왔다"고 한 말에서 왔다는 이야기가 전해져요.',
-  f:['공장 견학 유료','쿠키 만들기 체험 예약제'],
-  eat:[['파크 내 카페','초콜릿 음료·파르페']],mv:['도자이선→오도리 환승 도호선 히가시쿠야쿠쇼마에, 도보 10분 (택시 약 25분)','약 40분','beer']},
- {tm:'16:30',p:'beer',k:'sight',h:'삿포로 맥주박물관 · 비어가든',x:'붉은 벽돌 박물관 구경 후, 바로 옆 비어가든에서 징기스칸과 생맥주.',
-  st:'1876년 홋카이도 개척사가 세운 맥주 양조장이 삿포로 맥주의 시작이에요. 박물관 건물은 1890년 제당공장으로 지어진 벽돌 건물이고, 라벨의 빨간 별은 개척사의 상징인 북극성이에요. 이곳에서만 파는 "삿포로 개척사 맥주 복각판"을 시음할 수 있어요.',
-  f:['1876년 개척사 맥주','유료 시음 코스'],
-  eat:[['삿포로 비루엔 (비어가든)','징기스칸 무한리필 + 생맥주'],['삿포로 팩토리','근처 쇼핑몰, 대체 저녁']],mv:['택시 또는 버스로 숙소','약 15분','hotel']}
+  eat:[['롯카테이 진구차야점','구운 떡 "한간사마" + 무료 차']]},
+ {tm:'12:30',p:'susukino',k:'sight',h:'스스키노 · 팀별 자유 일정 (점심 포함 3~4시간)',x:'팀마다 자유롭게 점심 먹고 구경해요. 지붕 덮인 다누키코지 상점가, 돈키호테, 지하상가 포르타·오로라타운이 가까워 눈 오는 날에도 다니기 좋아요. 16:00까지 스스키노 시덴(노면전차) 정류장에서 다시 모여 모이와야마로 가요.',
+  st:'스스키노는 "억새 들판"이라는 뜻이에요. 개척 시절 억새가 무성했던 땅이 지금은 홋카이도 최대 번화가가 됐어요.',
+  f:['팀별 자유 일정','점심 포함 3~4시간','16:00 스스키노 시덴 정류장 집합'],
+  eat:[['원조 라멘요코초','미소·버터콘 라멘'],['다루마 본점','징기스칸 (양고기 화로구이)'],['스아게+','튀긴 채소 토핑 수프카레']]},
+ {tm:'16:30',p:'moiwa',k:'sight',h:'모이와야마 정상 전망대 · 야경',x:'시덴(노면전차) 로프웨이이리구치 → 무료 셔틀 → 로프웨이 + 미니 케이블카. 해 질 무렵(일몰 약 17:25) 올라가면 노을과 야경을 둘 다 봐요.',
+  st:'해발 531m 정상에서 삿포로 시가지와 이시카리 평야가 펼쳐져요. 2012년 "일본 신 3대 야경"에 선정됐어요. 정상 전망대엔 "행복의 종"이 있어 사진 명소예요.',
+  f:['일본 신 3대 야경','로프웨이+케이블카 왕복 유료']},
+ {tm:'19:30',p:'sato',k:'food',h:'시메 파르페 · 파르페 커피 술 사토',x:'저녁 뒤 파르페로 마무리하는 삿포로식 "시메" 문화. 인기 가게라 대기가 있을 수 있어요.',
+  st:'삿포로에는 술자리 끝에 라멘이나 파르페로 마무리하는 "시메" 문화가 있어요. 밤늦게 여는 파르페 전문점이 스스키노의 명물이 됐어요.',
+  eat:[['파르페 커피 술 사토','밤에 여는 시메 파르페']]},
+ {tm:'21:00',p:'tv',k:'sight',h:'삿포로 TV 타워 야경',x:'오도리 공원 동쪽 끝. 전망대에서 오도리 공원을 따라 이어진 불빛을 내려다봐요.',
+  st:'1957년 세워진 높이 약 147m의 탑이에요. 오도리 공원 동쪽 끝에 있어서 삿포로 주소를 읽는 기준점 역할도 해요.',
+  f:['1957년 완공','전망대 유료']}
 ]},
-{d:'2/28',w:'일',t:'아침 쇼핑 · 귀국 (13:45 출발)',wx:'귀국편이 13:45 출발이라 11시 전후 공항 도착이 목표예요. 눈이 오면 JR이 늦어질 수 있어 한 대 일찍 타세요.',
+{d:'2/27',w:'토',t:'시내 마무리 · 노보리베쓰 온천',wx:'노보리베쓰는 삿포로와 비슷하게 추워요. 온천 거리와 지옥계곡 산책로는 미끄러우니 스파이크 덧신이 있으면 좋아요.',
 items:[
- {tm:'08:30',p:'hotel',k:'stay',h:'체크아웃',x:'짐 챙겨서 바로 삿포로역으로. 큰 짐은 역 코인로커에 잠깐 넣어 두면 편해요.'},
- {tm:'09:00',p:'stellar',k:'food',h:'삿포로역 아침 · 기념품 쇼핑',x:'다이마루 지하 식품관에서 아침거리와 기념품을. 1시간 남짓만 쓰고 출발해요.',
-  eat:[['다이마루 삿포로 지하 식품관','도시락·디저트·홋카이도 과자'],['키노토야','진한 우유 소프트아이스크림']]},
- {tm:'10:20',p:'spk',k:'move',h:'JR 쾌속 에어포트 탑승',x:'삿포로역에서 신치토세 공항까지 약 40분. 주말 오전이라 지정석(u시트)을 미리 사 두면 앉아서 가요.'},
- {tm:'11:00',p:'cts',k:'move',h:'신치토세 공항 · 출국 (YP752)',x:'체크인 먼저 끝내고, 남는 시간에 이른 점심과 쇼핑. 13:45 출발, 인천 17:15 도착.',
+ {tm:'09:30',p:'hotel',k:'stay',h:'체크아웃 · 짐 맡기기',x:'큰 짐은 호텔 프런트나 삿포로역 코인로커에 맡겨 두고, 13시까지 찾아서 버스 타는 곳으로 가요.'},
+ {tm:'10:00',p:'brick',k:'sight',h:'홋카이도청 구 본청사 (아카렌가)',x:'붉은 벽돌의 옛 도청. 2025년 대규모 리모델링을 마치고 다시 문을 열었어요. 아침 8:45부터 열어요.',
+  st:'1888년 완공된 미국 네오바로크 양식 건물로, 벽돌 약 250만 개가 쓰였어요. 1909년 화재로 내부가 모두 탔지만 벽돌 외벽은 살아남아 복원됐고, 1969년 국가 중요문화재로 지정됐어요. 2019년부터 문을 닫고 대규모 보수를 거쳐 2025년 7월 25일 재개관했어요.',
+  f:['1888년 완공','2025년 7월 재개관','입장 300엔','8:45~21:00']},
+ {tm:'11:00',p:'shabazo',k:'food',h:'점심 · 수프카레 샤바조',x:'채소가 듬뿍 든 삿포로 소울푸드 수프카레. 맵기를 단계별로 고를 수 있어요. 버스 시간 때문에 1시간 안에 먹는 게 좋아요.',
+  eat:[['수프카레 샤바조','수프카레']]},
+ {tm:'12:15',p:'kinotoya',k:'food',h:'키노토야 오도리공원점',x:'진한 우유 소프트아이스크림과 갓 구운 치즈타르트. 버스 타기 전 간식. 먹고 나서 맡긴 짐을 찾으러 가요.',
+  eat:[['키노토야 오도리공원점','우유 소프트아이스크림·치즈타르트']]},
+ {tm:'13:30',p:'bus7',k:'move',h:'도난버스 13:30 → 노보리베쓰 온천',x:'삿포로역 앞 7번 승강장에서 탑승, "다이이치 다키모토 마에" 정류장에서 내려요. 사전 예약 필수(한 달 전). 13:15까지 짐 들고 승강장에 모여요.',
+  f:['13:30 출발','사전 예약 필수 (한 달 전)','7번 승강장']},
+ {tm:'15:30',p:'takimoto',k:'stay',h:'다이이치 다키모토칸 체크인 · 온천',x:'노보리베쓰 온천을 대표하는 료칸. 여러 종류의 온천수를 한 곳에서 즐기는 대욕장이 유명해요. 저녁 식사 후 지옥계곡 야간 산책도 추천.',
+  st:'노보리베쓰는 화산 활동으로 생긴 "지옥계곡"에서 하루에 엄청난 양의 온천수가 솟는 곳이에요. 다이이치 다키모토칸은 1858년 이곳에 처음 탕을 연 다키모토 긴조의 이름을 딴 숙소로, 지옥계곡 바로 옆에 있어요.',
+  f:['지옥계곡 바로 옆','온천수 여러 종류']}
+]},
+{d:'2/28',w:'일',t:'온천 아침 · 귀국 (13:45 출발)',wx:'귀국편이 13:45 출발이라 11시 전후 공항 도착이 목표예요. 눈이 오면 도로가 늦어질 수 있으니 여유 있게 출발하세요.',
+items:[
+ {tm:'07:00',p:'takimoto',k:'stay',h:'아침 온천 · 조식 · 지옥계곡 산책',x:'아침 햇빛에 김이 피어오르는 지옥계곡이 밤과는 또 달라요. 조식 후 체크아웃.'},
+ {tm:'09:30',p:'takimoto',k:'move',h:'노보리베쓰 → 신치토세 공항 (버스)',x:'예약한 공항행 버스로 이동해요(약 1시간). 한 달 전 예약 필수예요. 버스 시간이 정해지면 이 카드 시간을 맞춰 주세요.',f:['사전 예약 필수 (한 달 전)']},
+ {tm:'11:00',p:'cts',k:'move',h:'신치토세 공항 · 출국 (YP752)',x:'체크인과 면세 환급 절차를 먼저 끝내고, 남는 시간에 이른 점심과 쇼핑. 13:45 출발, 인천 17:15 도착.',
   eat:[['홋카이도 라멘도조','도내 유명 라멘집이 모인 곳'],['로이스 초콜릿 월드','생초콜릿·감자칩 초콜릿']]}
 ]}
 ];
@@ -553,18 +567,18 @@ $('#dday').innerHTML=dd>0?'첫 출발까지 <b>D-'+dd+'</b>':dd>-5?'<b>여행 '+
 let cur=dd<=0&&dd>-5?-dd:0;
 /* 2월 말 평년값 기준 추정 */
 const WX=[
- {emo:'🌨️',sky:'흐리고 가끔 눈',hi:0,lo:-7,feel:-3,feelN:-10,place:'삿포로 · 신치토세',q:'삿포로 날씨'},
- {emo:'🌨️',sky:'흐리고 가끔 눈',hi:1,lo:-6,feel:-2,feelN:-9,place:'삿포로',q:'삿포로 날씨'},
- {emo:'❄️',sky:'눈 자주 · 바닷바람',hi:0,lo:-5,feel:-5,feelN:-12,place:'오타루 · 모이와야마',q:'오타루 날씨'},
- {emo:'⛅',sky:'구름 많고 가끔 눈',hi:1,lo:-6,feel:-2,feelN:-9,place:'삿포로',q:'삿포로 날씨'},
- {emo:'🌨️',sky:'흐리고 가끔 눈',hi:1,lo:-7,feel:-2,feelN:-10,place:'삿포로 · 신치토세',q:'삿포로 날씨'}
+ {emo:'🌨️',sky:'흐리고 가끔 눈',hi:0,lo:-7,feel:-3,feelN:-10,place:'삿포로',q:'삿포로 날씨'},
+ {emo:'❄️',sky:'눈 자주 · 바닷바람',hi:0,lo:-5,feel:-5,feelN:-12,place:'삿포로 · 오타루',q:'오타루 날씨'},
+ {emo:'⛅',sky:'구름 많고 가끔 눈',hi:1,lo:-6,feel:-2,feelN:-11,place:'삿포로 · 모이와야마',q:'삿포로 날씨'},
+ {emo:'🌨️',sky:'흐리고 가끔 눈',hi:1,lo:-6,feel:-2,feelN:-9,place:'삿포로 · 노보리베쓰',q:'노보리베쓰 날씨'},
+ {emo:'🌨️',sky:'흐리고 가끔 눈',hi:1,lo:-7,feel:-2,feelN:-10,place:'노보리베쓰 · 신치토세',q:'치토세 날씨'}
 ];
 const sg=n=>(n>0?'+':'')+n+'℃';
 function wxBox(i){const w=WX[i],d=DAYS[i];const near=dd<=10&&dd>-4;
  return `<div class="top"><span class="emo" aria-hidden="true">${w.emo}</span><div class="now"><b>${w.sky}</b><span>체감 낮 ${sg(w.feel)} · 밤 ${sg(w.feelN)}</span></div><div class="hl">최고 <b class="hi">${sg(w.hi)}</b><br>최저 <b class="lo">${sg(w.lo)}</b></div></div>
  <p class="tip">${d.wx}</p><div class="src"><span>${w.place} · 2월 말 평년 기준</span><a href="https://www.google.com/search?q=${encodeURIComponent(w.q)}" target="_blank" rel="noopener">${near?'실시간 예보 보기':'실시간 예보 (출발 10일 전부터)'}</a></div>`}
 const kindName={move:'이동',stay:'숙소',sight:'관광',food:'맛집'};
-function renderDays(){$('#days').innerHTML=DAYS.map((d,i)=>`<button aria-pressed="${i===cur}" data-i="${i}">Day ${i}<small>${d.d} (${d.w})</small></button>`).join('')}
+function renderDays(){$('#days').innerHTML=DAYS.map((d,i)=>`<button aria-pressed="${i===cur}" data-i="${i}">Day ${i+1}<small>${d.d} (${d.w})</small></button>`).join('')}
 function renderPlan(){const d=DAYS[cur];$('#daytitle').textContent=d.t;$('#wx').innerHTML=wxBox(cur);
  $('#timeline').innerHTML=d.items.map(it=>{const p=P[it.p];
  return `<li><span class="tm">${it.tm}</span><span class="dot ${it.k}"></span>
@@ -578,15 +592,15 @@ $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 renderDays();renderPlan();
 
 /* ---------- food ---------- */
-const FCAT=[['라멘','🍜',/라멘/],['징기스칸·고기','🍖',/징기스칸|양고기/],['스시·해산물','🍣',/스시|초밥|카이센|덮밥|해산물/],['수프카레','🍛',/카레/],['디저트·카페','🍰',/치즈케이크|슈크림|소프트|초콜릿|파르페|버터샌드|떡|디저트|카페|바움/],['기타','🍽️',/./]];
+const FCAT=[['맥주','🍺',/맥주집/],['라멘','🍜',/라멘/],['고기·꼬치','🍖',/징기스칸|양고기|꼬치/],['게·해산물','🦀',/스시|초밥|카이센|덮밥|해산물|게 |킹크랩|대게|어묵/],['수프카레','🍛',/카레/],['디저트·카페','🍰',/치즈케이크|슈크림|소프트|초콜릿|파르페|버터샌드|떡|디저트|카페|바움|커피/],['기타','🍽️',/./]];
 const catOf=t=>FCAT.find(c=>c[2].test(t));
-const FOOD=[];DAYS.forEach((d,i)=>d.items.forEach(it=>(it.eat||[]).forEach(e=>{if(!FOOD.some(f=>f.n===e[0]))FOOD.push({n:e[0],d:e[1],day:i,near:it.h,c:catOf(e[0]+' '+e[1]+' '+it.h),otaru:['sushi','sakai','canal'].includes(it.p)})})));
+const FOOD=[];DAYS.forEach((d,i)=>d.items.forEach(it=>(it.eat||[]).forEach(e=>{if(!FOOD.some(f=>f.n===e[0]))FOOD.push({n:e[0],d:e[1],day:i,near:it.h,c:catOf(e[0]+' '+e[1]+' '+it.h),otaru:['orgel','sakai','canal','kamaei','otbeer'].includes(it.p)})})));
 let fD=-1,fC='';
 function renderFood(){
- $('#fday').innerHTML=[[-1,'전체']].concat(DAYS.map((d,i)=>[i,'Day '+i+' · '+d.d])).map(x=>`<button data-d="${x[0]}" aria-pressed="${fD===x[0]}">${x[1]}</button>`).join('');
+ $('#fday').innerHTML=[[-1,'전체']].concat(DAYS.map((d,i)=>[i,'Day '+(i+1)+' · '+d.d])).map(x=>`<button data-d="${x[0]}" aria-pressed="${fD===x[0]}">${x[1]}</button>`).join('');
  $('#fcat').innerHTML=[['','전체']].concat(FCAT.filter(c=>FOOD.some(f=>f.c===c)).map(c=>[c[0],c[1]+' '+c[0]])).map(x=>`<button data-c="${x[0]}" aria-pressed="${fC===x[0]}">${x[1]}</button>`).join('');
  const l=FOOD.filter(f=>(fD<0||f.day===fD)&&(!fC||f.c[0]===fC));$('#fcount').textContent=l.length+'곳';
- $('#flist').innerHTML=l.map(f=>`<li><span class="ic" aria-hidden="true">${f.c[1]}</span><span><b>${f.n}</b><span class="d">${f.d}</span><span class="m">Day ${f.day} · ${f.near} 근처</span></span><a href="${gq(f.n.replace(/\(.*\)/,'')+' '+(f.otaru?'Otaru':'Sapporo'))}" target="_blank" rel="noopener">지도</a></li>`).join('')||'<li><span></span><span class="note">조건에 맞는 곳이 없어요.</span></li>'}
+ $('#flist').innerHTML=l.map(f=>`<li><span class="ic" aria-hidden="true">${f.c[1]}</span><span><b>${f.n}</b><span class="d">${f.d}</span><span class="m">Day ${f.day+1} · ${f.near} 근처</span></span><a href="${gq(f.n.replace(/\(.*\)/,'')+' '+(f.otaru?'Otaru':'Sapporo'))}" target="_blank" rel="noopener">지도</a></li>`).join('')||'<li><span></span><span class="note">조건에 맞는 곳이 없어요.</span></li>'}
 $('#fday').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fD=+b.dataset.d;renderFood()});
 $('#fcat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fC=b.dataset.c;renderFood()});
 renderFood();
@@ -664,9 +678,9 @@ function renderPhotos(){const ph=S.photos.slice().sort((a,b)=>a.day-b.day||a.ts-
  $('#pcount').textContent=ph.length?'우리의 순간 '+ph.length:'❄';
  if(ph.length){const c=ph[ph.length-1];$('#pcover').innerHTML=`<img src="${purl(c)}" alt="최근 사진">`}
  $('#pslideWrap').hidden=!ph.length;
- $('#pslide').innerHTML=ph.map((p,i)=>`<figure><img loading="lazy" src="${purl(p)}" alt=""><figcaption>Day ${p.day} · ${esc(p.by)}</figcaption></figure>`).join('');
+ $('#pslide').innerHTML=ph.map((p,i)=>`<figure><img loading="lazy" src="${purl(p)}" alt=""><figcaption>Day ${p.day+1} · ${esc(p.by)}</figcaption></figure>`).join('');
  updPos();
- $('#pgrid').innerHTML=ph.length?[0,1,2,3,4].map(d=>{const l=ph.filter(p=>p.day===d);return l.length?`<div class="dayt"><span>Day ${d}<small>${DAYS[d].d} · ${DAYS[d].t}</small></span><button class="dlb" data-dlday="${d}">이 날 ${l.length}장 받기</button></div><div class="grid">${l.map(p=>`<button data-ph="${esc(p.id)}" aria-label="${esc(p.by)}의 사진"><img loading="lazy" src="${purl(p)}" alt=""></button>`).join('')}</div>`:''}).join(''):'<p class="pempty">아직 올라온 사진이 없어요.<br>여행지에서 첫 사진을 남겨 주세요.</p>'}
+ $('#pgrid').innerHTML=ph.length?[0,1,2,3,4].map(d=>{const l=ph.filter(p=>p.day===d);return l.length?`<div class="dayt"><span>Day ${d+1}<small>${DAYS[d].d} · ${DAYS[d].t}</small></span><button class="dlb" data-dlday="${d}">이 날 ${l.length}장 받기</button></div><div class="grid">${l.map(p=>`<button data-ph="${esc(p.id)}" aria-label="${esc(p.by)}의 사진"><img loading="lazy" src="${purl(p)}" alt=""></button>`).join('')}</div>`:''}).join(''):'<p class="pempty">아직 올라온 사진이 없어요.<br>여행지에서 첫 사진을 남겨 주세요.</p>'}
 function sIdx(){const el=$('#pslide');return el.clientWidth?Math.round(el.scrollLeft/(el.clientWidth+10)):0}
 function updPos(){const n=S.photos.length;$('#spos').textContent=n?(sIdx()+1)+' / '+n:''}
 function sGo(d){const el=$('#pslide');const i=Math.max(0,Math.min(S.photos.length-1,sIdx()+d));el.scrollTo({left:i*(el.clientWidth+10),behavior:'smooth'})}
@@ -685,7 +699,8 @@ $('#pfile').addEventListener('change',async e=>{const files=[...e.target.files];
   catch(err){$('#pmsg').textContent='실패: '+(err.message||err);}
   done++;$('#pprog i').style.width=(done/files.length*100)+'%'}
  $('#pmsg').textContent=`${done}장 올렸어요.`;setTimeout(()=>{$('#pprog').hidden=true;$('#pprog i').style.width='0'},1200)});
-const fname=p=>`삿포로_Day${p.day}_${String(p.by||'').replace(/[^\w가-힣]/g,'')}_${p.id}.jpg`;
+/* ---------- download ---------- */
+const fname=p=>`삿포로_Day${p.day+1}_${String(p.by||'').replace(/[^\w가-힣]/g,'')}_${p.id}.jpg`;
 const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let pendingShare=null;
 function dlMsg(t){$('#pdlmsg').textContent=t}
@@ -706,11 +721,11 @@ async function download(list,zipName){if(!list.length)return;$('#pshareRow').hid
  catch(e){dlMsg('받기 실패: '+(e.message||e))}}
 $('#pshare').addEventListener('click',async()=>{if(!pendingShare)return;if(pendingShare==='kakao'){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}try{await navigator.share({files:pendingShare});dlMsg('저장했어요.')}catch(e){if(e.name!=='AbortError')dlMsg('저장 실패: '+e.message)}$('#pshareRow').hidden=true;pendingShare=null});
 $('#dlAll').addEventListener('click',()=>download(S.photos.slice().sort((a,b)=>a.day-b.day||a.ts-b.ts),'삿포로_전체사진.zip'));
-$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-dlday]');if(!b)return;const d=+b.dataset.dlday;download(S.photos.filter(p=>p.day===d).sort((a,b)=>a.ts-b.ts),`삿포로_Day${d}.zip`)});
+$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-dlday]');if(!b)return;const d=+b.dataset.dlday;download(S.photos.filter(p=>p.day===d).sort((a,b)=>a.ts-b.ts),`삿포로_Day${d+1}.zip`)});
 $('#ddl').addEventListener('click',()=>{if(!open)return;const p=open;$('#dlg').close();download([p],'')});
- let open=null;
+let open=null;
 $('#pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;open=S.photos.find(p=>p.id===b.dataset.ph);if(!open)return;
- const u=purl(open);$('#dimg').src=u;$('#dcap').textContent=open.by+' · Day '+open.day;$('#ddel').textContent='삭제';$('#ddel').dataset.sure='';$('#dlg').showModal()});
+ const u=purl(open);$('#dimg').src=u;$('#dcap').textContent=open.by+' · Day '+(open.day+1);$('#ddel').textContent='삭제';$('#ddel').dataset.sure='';$('#dlg').showModal()});
 $('#dclose').addEventListener('click',()=>$('#dlg').close());
 $('#ddel').addEventListener('click',async()=>{const b=$('#ddel');if(!open)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 삭제';return}
  const p=open;S.photos=S.photos.filter(x=>x.id!==p.id);renderPhotos();$('#dlg').close();
@@ -719,15 +734,28 @@ renderPhotos();
 
 
 /* ---------- tips ---------- */
+const TODO=[['t1','Day 2 (2/25) 다 같이 모이는 첫날 저녁 식당 정하기','삿포로역 근처, 예약 가능한 곳. 11명 자리 확보'],['t2','키타노구루메테이 미니버스 셔틀 예약','Day 3 아침 · 호텔 → 장외시장'],['t3','모이와야마 전망대 티켓 정하기','Day 3 당일 결정 · 로프웨이+케이블카'],['t4','Day 3 (2/26) 저녁 식사 정하기','예약 가능한 곳'],['t5','⭐ 노보리베쓰행 도난버스 예매 (13:30)','한 달 전 예약 필수 · 1월 말 · 삿포로역 앞 7번 승강장'],['t6','⭐ 노보리베쓰 → 공항행 버스 예매','한 달 전 예약 필수 · 1월 말']];
+S.todos={};
+function renderTodo(){const el=$('#ckTodo');if(!el)return;if(!el.contains(document.activeElement))el.innerHTML=TODO.map(it=>`<li><label><input type="checkbox" data-td="${it[0]}" ${S.todos[it[0]]?'checked':''} aria-label="${it[1]}"><span><b>${it[1]}</b><span class="why">${it[2]}</span></span></label></li>`).join('');
+ $('#todoCnt').textContent=TODO.filter(i=>S.todos[i[0]]).length+' / '+TODO.length+'개 완료'}
 const MED=[['med1','평소 드시는 약','여행 일정보다 3일치 넉넉히. 비행기 연착·폭설 대비'],['med2','약 이름·용량 메모 또는 처방전 사진','현지 약국·병원에서 보여주기 좋아요'],['med3','혈압·당뇨 등 꼭 먹는 약은 기내 가방에','부친 짐이 늦게 오거나 분실돼도 걱정 없게'],['med4','해열진통제 · 감기약','코감기약 일부 성분은 일본 반입이 제한될 수 있어 약국에서 확인'],['med5','소화제 · 지사제','기름진 음식·해산물을 많이 먹게 돼요'],['med6','파스 · 무릎·발목 보호대','눈길을 오래 걸으면 관절이 쉽게 지쳐요'],['med7','멀미약','오타루 가는 기차·버스용'],['med8','반창고 · 상처 연고','새 신발에 물집이 잘 생겨요']];
 const GEAR=[['g1','방한화 (미끄럼 방지 밑창)','어그보다 방한화! 어그는 밑창이 매끈해 빙판에서 잘 미끄러지고 눈 녹은 물에 젖어요. 바닥 홈이 깊은 방한화나 트레킹화가 좋아요.'],['g2','신발용 스파이크(아이젠)','어르신은 특히 추천. 현지 편의점·돈키호테에서도 팔아요(스베리도메).'],['g3','붙이는 핫팩 · 발바닥 핫팩','야경·운하처럼 오래 서 있는 일정에'],['g4','얇은 내복 (히트텍 등)','실내가 더워서 두꺼운 옷보다 얇게 겹쳐 입기'],['g5','장갑 · 귀마개 · 넥워머 · 모자','장갑은 스마트폰 터치 되는 걸로'],['g6','롱패딩 (모자 달린 것)','눈 오는 날 우산보다 모자가 편해요'],['g7','립밤 · 핸드크림 · 보습제','실내외 모두 아주 건조해요'],['g8','보조배터리','추위에 휴대폰 배터리가 빨리 닳아요'],['g9','선글라스','눈에 햇빛이 반사돼 눈부셔요'],['g10','돼지코 어댑터','일본은 100V, 11자 모양 콘센트'],['g11','엔화 현금 · 교통카드','IC카드 하나면 JR·지하철·편의점 다 돼요'],['g12','여권 · 여행자보험','면세 환급 때도 여권 필요'],['g13','접이식 장바구니','비닐봉투가 유료예요']];
-const NAMES=[['札幌','삿포로','아이누어로 "건조하고 큰 강"이라는 뜻에서 왔다는 설이 유력해요.'],['小樽','오타루','아이누어 "모래 속을 흐르는 강"에서 온 이름이에요.'],['大通','오도리','말 그대로 "큰 길". 불을 막는 넓은 공터로 만들어졌어요.'],['すすきの','스스키노','"억새 들판". 개척 시절 억새가 무성했던 곳이 지금은 홋카이도 최대 번화가예요.'],['狸小路','다누키코지','"너구리 골목". 지붕 덮인 상점가라 눈 오는 날 쇼핑하기 좋아요.'],['円山','마루야마','"둥근 산". 홋카이도 신궁이 있는 동네예요.'],['藻岩山','모이와야마','아이누어로 "작은 산"이라는 뜻에서 왔다고 해요. 야경 명소.'],['千歳','치토세','"천 년". 학이 많이 살아서 장수를 뜻하는 이름으로 바꿨다는 이야기가 있어요.']];
+const NAMES=[
+['札幌','삿포로','"건조하고 큰 강" (아이누어에서 왔다는 설)','1869년 홋카이도 개척을 맡은 관청 "개척사"가 들어서면서 만들어진 계획도시예요. 처음부터 바둑판처럼 길을 그어서 주소만 보면 위치를 알 수 있어요. 홋카이도는 일본 최대 낙농 지역이라 우유·치즈·버터 같은 유제품이 특히 맛있어요.','유제품(우유·소프트아이스크림·치즈·버터), 미소라멘, 징기스칸, 수프카레','시계탑, TV타워, 오도리 공원, 아카렌가 청사'],
+['大通','오도리','"큰 길"','1871년 시가지를 남쪽 주거지와 북쪽 관청가로 나누는 방화선으로 만든 띠 모양 공원이에요. 1950년 학생들이 눈 조각 6개를 세운 것이 "삿포로 눈축제"의 시작이에요.','키노토야 우유 소프트아이스크림·치즈타르트','TV타워 전망대, 눈축제 회장'],
+['すすきの','스스키노','"억새 들판"','개척 시절 억새가 무성했던 땅이 도시를 짓던 노동자들의 번화가로 시작해 지금은 홋카이도 최대 번화가가 됐어요.','라멘요코초, 징기스칸, 게 요리, 시메 파르페','스스키노 교차로 네온, 라멘요코초'],
+['狸小路','다누키코지','"너구리 골목"','메이지 초기부터 이어진 오래된 상점가예요. 손님을 홀리듯 끌던 상인들을 너구리에 빗댔다는 이야기가 전해져요. 지붕이 덮여 있어 눈 오는 날 걷기 좋아요.','수프카레, 드러그스토어·돈키호테 쇼핑','아오아오 삿포로, 너구리 신사'],
+['円山','마루야마','"둥근 산"','홋카이도 신궁이 있는 동네예요. 뒤편 원시림은 도심 바로 옆인데도 개척 이전 숲이 남아 천연기념물이에요.','롯카테이 "한간사마" 구운 떡, 동네 카페','홋카이도 신궁, 마루야마 공원'],
+['藻岩山','모이와야마','"작은 산" (원래 옆 봉우리 이름)','아이누 사람들은 이 산을 "늘 망을 보는 곳"이라 불렀다고 해요. 2012년 "일본 신 3대 야경"에 뽑혔어요.','정상 레스토랑 THE JEWELS','정상 전망대, 행복의 종'],
+['小樽','오타루','"모래 속을 흐르는 강"','청어잡이와 개척 물자 항구로 번성해 "북쪽의 월가"로 불렸어요. 석유램프 유리 공방이 유리공예 거리로, 짐 나르던 운하가 산책로로 바뀌었어요.','초밥, 르타오 치즈케이크, 가마에이 빵롤, 오타루 맥주','운하, 오르골당, 사카이마치, 기타이치 유리'],
+['登別','노보리베쓰','"색이 짙은 강" (아이누어)','온천물이 흘러들어 강물이 하얗게 보였던 데서 온 이름이에요. 지옥계곡에서 온천수가 솟고, 마을 곳곳에 지옥을 지키는 오니(도깨비) 동상이 있어요.','온천 달걀·온천 만주, 료칸 저녁','지옥계곡, 염라당, 온천 거리'],
+['千歳','치토세','"천 년"','원래 아이누어 이름 "시코쓰"가 일본어로 "죽은 뼈"처럼 들려, 학이 많은 땅이라 장수를 뜻하는 "천 년"으로 바꿨다는 이야기가 있어요.','공항 라멘도조, 로이스 초콜릿, 우유·유제품 기념품','신치토세 공항, 시코쓰 호수']];
 S.memos=[];
-$('#names').innerHTML=NAMES.map(n=>`<div class="nm"><span class="j">${n[0]}<small>${n[1]}</small></span><span>${n[2]}</span></div>`).join('');
+$('#names').innerHTML=NAMES.map(n=>`<div class="nm"><div class="hd"><span class="j">${n[0]}</span><span class="kr">${n[1]}</span></div><span class="mean">${n[2]}</span><p>${n[3]}</p><div class="tg"><b>🍽 먹을 것</b><span>${n[4]}</span><b>📍 가볼 곳</b><span>${n[5]}</span></div></div>`).join('');
 const CKALL=[...GEAR.slice(0,1),...MED,...GEAR.slice(1)];
 let myCk={};try{myCk=JSON.parse(LS.get('myck')||'{}')||{}}catch(e){myCk={}}
 function ckHTML(list){return list.map(it=>`<li><label><input type="checkbox" data-ck="${it[0]}" ${myCk[it[0]]?'checked':''} aria-label="${it[1]}"><span><b>${it[1]}</b><span class="why">${it[2]}</span></span></label></li>`).join('')}
-function renderTips(){if(!$('#ckGear').contains(document.activeElement))$('#ckGear').innerHTML=ckHTML(CKALL);$('#ckCnt').textContent=CKALL.filter(i=>myCk[i[0]]).length+' / '+CKALL.length+'개 챙김';
+function renderTips(){renderTodo();if(!$('#ckGear').contains(document.activeElement))$('#ckGear').innerHTML=ckHTML(CKALL);$('#ckCnt').textContent=CKALL.filter(i=>myCk[i[0]]).length+' / '+CKALL.length+'개 챙김';
  const ms=members();const kw=$('#memoW').value;$('#memoW').innerHTML=ms.map(m=>`<option>${esc(m)}</option>`).join('');$('#memoW').value=ms.includes(kw)?kw:(ms.includes(LS.get('me'))?LS.get('me'):ms[0]);
  const ml=S.memos.slice().sort((a,b)=>b.ts-a.ts);
  $('#memoL').innerHTML=ml.length?ml.map(m=>{const t=new Date(m.ts);return `<li><p>${esc(m.text)}</p><small>${esc(m.by)} · ${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</small><button data-mdel="${esc(m.id)}" aria-label="메모 삭제">×</button></li>`}).join(''):'<li><p class="note">아직 메모가 없어요.</p></li>'}
@@ -739,9 +767,11 @@ $('#memoF').addEventListener('submit',async e=>{e.preventDefault();const text=$(
  await put('memos',{id:o.id,by_name:o.by,text:o.text,ts:o.ts});});
 $('#memoL').addEventListener('click',async e=>{const b=e.target.closest('[data-mdel]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='삭제?';b.style.color='var(--red)';b.style.fontSize='13px';return}
  const id=b.dataset.mdel;S.memos=S.memos.filter(x=>x.id!==id);renderTips();await del('memos',id);});
+$('#ckTodo').addEventListener('change',async e=>{const c=e.target.closest('[data-td]');if(!c)return;if(!ok){c.checked=!c.checked;lockMsg();return}
+ const v={...S.todos};if(c.checked)v[c.dataset.td]=true;else delete v[c.dataset.td];S.todos=v;renderTodo();await put('settings',{key:'todos',value:v})});
 renderTips();window.__tr=1;
 /* ---------- connect (Supabase) ---------- */
-CONFIG.SUPABASE_URL=String(CONFIG.SUPABASE_URL||'').trim().replace(/^.*?(https:\/\/)/,'$1').replace(/\/+$/,'');CONFIG.SUPABASE_ANON_KEY=String(CONFIG.SUPABASE_ANON_KEY||'').trim().replace(/^.*=\s*(?=eyJ|sb_)/,'');
+CONFIG.SUPABASE_URL=(()=>{const v=String(CONFIG.SUPABASE_URL||'').trim().replace(/^.*?(https:\/\/)/,'$1');const m=v.match(/^https:\/\/[^\/\s'"]+/);return m?m[0]:v})();CONFIG.SUPABASE_ANON_KEY=String(CONFIG.SUPABASE_ANON_KEY||'').trim().replace(/^.*=\s*(?=eyJ|sb_)/,'');
 const configured=/^https:\/\/\S+$/.test(CONFIG.SUPABASE_URL)&&!/여기/.test(CONFIG.SUPABASE_URL+CONFIG.SUPABASE_ANON_KEY)&&CONFIG.SUPABASE_ANON_KEY.length>20;
 function client(pw){return window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{auth:{persistSession:false},global:{headers:{'x-trip-key':pw}}})}
 function setMsg(t){$('#syncM').textContent=t}
@@ -755,12 +785,12 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f.closest||!f.
 async function unlock(pw,typed){try{const c=client(pw);const {data,error}=await c.rpc('trip_check');
  if(error)throw error;if(data!==true){if(typed)renderLock('비밀번호가 맞지 않아요.');else{LS.set('tripkey','');renderLock()}return}
  sb=c;ok=true;LS.set('tripkey',pw);renderLock();setMsg('함께 쓰는 가계부');await loadAll()}catch(err){renderLock('연결 실패: '+(err.message||err))}}
-async function loadAll(){if(!ok)return;const [e,m,p,st]=await Promise.all([sb.from('expenses').select('*'),sb.from('memos').select('*'),sb.from('photos').select('*'),sb.from('settings').select('*').eq('key','main')]);
+async function loadAll(){if(!ok)return;const [e,m,p,st]=await Promise.all([sb.from('expenses').select('*'),sb.from('memos').select('*'),sb.from('photos').select('*'),sb.from('settings').select('*')]);
  if(e.error){setMsg('불러오기 실패: '+e.error.message);return}
  S.expenses=(e.data||[]).map(x=>({...x,amt:+x.amt,day:+x.day,ts:+x.ts}));
  S.memos=(m.data||[]).map(x=>({id:x.id,by:x.by_name,text:x.text,ts:+x.ts}));
  S.photos=(p.data||[]).map(x=>({id:x.id,path:x.path,by:x.by_name,day:+x.day,ts:+x.ts}));
- if(st.data&&st.data[0]&&st.data[0].value)S.settings={...S.settings,...st.data[0].value};
+ const sm=(st.data||[]).find(r=>r.key==='main'),stt=(st.data||[]).find(r=>r.key==='todos');if(sm&&sm.value)S.settings={...S.settings,...sm.value};S.todos=(stt&&stt.value)||{};
  renderMoney();renderTips();renderPhotos()}
 setInterval(()=>{if(ok&&document.visibilityState==='visible'&&!document.querySelector('input:focus,textarea:focus'))loadAll()},20000);
 document.addEventListener('visibilitychange',()=>{if(ok&&document.visibilityState==='visible')loadAll()});
